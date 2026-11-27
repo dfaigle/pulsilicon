@@ -9,7 +9,7 @@
 #include "imgui_impl_opengl3.h"
 
 
-int w, h, x;
+int w, h, x, wp, hp;
 int current_read = 5;
 
 std::vector<float> ys;
@@ -63,26 +63,31 @@ int main()
 
         ImGui_ImplOpenGL3_NewFrame();
         ImGui_ImplGlfw_NewFrame();
-        ImGui::NewFrame();
         
         glfwGetFramebufferSize(window, &w, &h);
+        glfwGetWindowPos(window, &wp, &hp);
         glViewport(0,0,w,h);
         glClearColor(0.1f, 0.1f, 0.1f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT);  
 
-        ImGui::Begin("Demo window");
-        ImGui::Button("Hello!");
-        ImGui::End();
+        ImGui::NewFrame();
+        ImGui::SetWindowSize("pulsicon",ImVec2(w,h), ImGuiCond_Always);
+        ImGui::SetWindowPos(ImVec2(wp,hp));
+        
+        ImGui::Begin("pulsicon");
 
         float t = static_cast<float>(glfwGetTime());   // Sekunden seit Programmstart
         xs.push_back(t);
-        ys.push_back(std::sin(t));  
-        ImGui::Begin("My first plot");
+        float current = std::sin(t);
+        ys.push_back(current);  
+        
+        ImGui::Button("Hello!");
         if (ImPlot::BeginPlot("Squares")) {
             ImPlot::SetupAxisLimits(ImAxis_X1, t - 10.00, t + 10.00, ImPlotCond_Always);
             ImPlot::PlotLine("sin", xs.data(), ys.data(), static_cast<int>(xs.size()));
             ImPlot::EndPlot();
         }
+        ImGui::Text("Current value: %.3f", current);
 
         ImGui::End();
 
