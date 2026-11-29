@@ -69,10 +69,16 @@ int main()
         glClear(GL_COLOR_BUFFER_BIT);  
 
         ImGui::NewFrame();
-        ImGui::SetWindowSize("pulsicon",ImVec2(w,h), ImGuiCond_Always);
-        ImGui::SetWindowPos(ImVec2(wp,hp));
-        
-        ImGui::Begin("pulsicon");
+
+        const ImGuiViewport* viewport = ImGui::GetMainViewport();
+        ImGui::SetNextWindowPos(viewport->WorkPos);
+        ImGui::SetNextWindowSize(viewport->WorkSize);
+
+        ImGui::PushStyleVar(ImGuiStyleVar_WindowRounding, 0.0f);
+        ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize, 0.0f);
+        ImGui::Begin("pulsicon", nullptr,
+            ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoSavedSettings);
+        ImGui::PopStyleVar(2);
 
         float t = static_cast<float>(glfwGetTime());   // Sekunden seit Programmstart
         float current = std::sin(t);
