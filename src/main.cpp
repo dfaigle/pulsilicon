@@ -87,7 +87,8 @@ int main()
 
         ImGui::Button("Hello!");
         if (ImPlot::BeginPlot("Squares")) {
-            ImPlot::SetupAxisLimits(ImAxis_X1, t - 10.00, t + 10.00, ImPlotCond_Always);
+            ImPlot::SetupAxisLimits(ImAxis_X1, t - 10.00, t+0.1, ImPlotCond_Always);
+            ImPlot::SetupAxisLimits(ImAxis_Y1, -1.1, 1.1, ImPlotCond_Always);
             ImPlot::PlotLine("sin", signalBuffer.xs(), signalBuffer.ys(), signalBuffer.size());
             ImPlot::EndPlot();
         }
