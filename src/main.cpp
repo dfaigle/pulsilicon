@@ -7,13 +7,10 @@
 #include "implot.h"
 #include "imgui_impl_glfw.h"
 #include "imgui_impl_opengl3.h"
-
+#include "signal_buffer.h"
 
 int w, h, x, wp, hp;
 
-std::vector<float> ys;
-std::vector<float> xs;
-float t = static_cast<float>(glfwGetTime()); 
 
 
 static void key_callback(GLFWwindow* window, int key, int scancode, int action, int mods)
@@ -22,12 +19,6 @@ static void key_callback(GLFWwindow* window, int key, int scancode, int action, 
         glfwSetWindowShouldClose(window, GLFW_TRUE);
 }
 
-
-void limit_vector(std::vector<float>& x){
-    if(x.size()> 1000){
-    x.erase(x.begin());
-    }
-}
 
 int main()
 
@@ -62,6 +53,8 @@ int main()
     ImGui_ImplGlfw_InitForOpenGL(window, true);
     ImGui_ImplOpenGL3_Init();
 
+    SignalBuffer signalBuffer(1000); 
+
     while (!glfwWindowShouldClose(window))
     {               
         glfwPollEvents();
@@ -82,16 +75,14 @@ int main()
         ImGui::Begin("pulsicon");
 
         float t = static_cast<float>(glfwGetTime());   // Sekunden seit Programmstart
-        limit_vector(xs);
-        limit_vector(ys); 
-        xs.push_back(t);
         float current = std::sin(t);
-        ys.push_back(current);  
+        signalBuffer.push(t, current);
         
+
         ImGui::Button("Hello!");
         if (ImPlot::BeginPlot("Squares")) {
             ImPlot::SetupAxisLimits(ImAxis_X1, t - 10.00, t + 10.00, ImPlotCond_Always);
-            ImPlot::PlotLine("sin", xs.data(), ys.data(), static_cast<int>(xs.size()));
+            ImPlot::PlotLine("sin", signalBuffer.xs(), signalBuffer.ys(), signalBuffer.size());
             ImPlot::EndPlot();
         }
         ImGui::Text("Current value: %.3f", current);
