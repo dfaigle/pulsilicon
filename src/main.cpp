@@ -10,7 +10,6 @@
 
 
 int w, h, x, wp, hp;
-int current_read = 5;
 
 std::vector<float> ys;
 std::vector<float> xs;
@@ -23,6 +22,12 @@ static void key_callback(GLFWwindow* window, int key, int scancode, int action, 
         glfwSetWindowShouldClose(window, GLFW_TRUE);
 }
 
+
+void limit_vector(std::vector<float>& x){
+    if(x.size()> 1000){
+    x.erase(x.begin());
+    }
+}
 
 int main()
 
@@ -77,6 +82,8 @@ int main()
         ImGui::Begin("pulsicon");
 
         float t = static_cast<float>(glfwGetTime());   // Sekunden seit Programmstart
+        limit_vector(xs);
+        limit_vector(ys); 
         xs.push_back(t);
         float current = std::sin(t);
         ys.push_back(current);  
