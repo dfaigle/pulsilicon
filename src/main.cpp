@@ -9,6 +9,8 @@ int main()
 {
     AppWindow window(640, 480, "My GUI");
     SignalBuffer signalBuffer(1000);
+    
+    bool paused = false;
 
     while (!window.should_close())
     {
@@ -26,15 +28,22 @@ int main()
 
         float t = static_cast<float>(glfwGetTime());
         float current = std::sin(t);
-        signalBuffer.push(t, current);
 
-        ImGui::Button("Hello!");
         if (ImPlot::BeginPlot("Squares")) {
             ImPlot::SetupAxisLimits(ImAxis_X1, t - 10.00, t + 0.1, ImPlotCond_Always);
-            ImPlot::SetupAxisLimits(ImAxis_Y1, -1.1, 1.1, ImPlotCond_Always);
+            ImPlot::SetupAxisLimits(ImAxis_Y1, -2.1, 2.1, ImPlotCond_Once);
             ImPlot::PlotLine("sin", signalBuffer.xs(), signalBuffer.ys(), signalBuffer.size());
             ImPlot::EndPlot();
         }
+        /*
+       if (ImGui::Button(paused ? "Continue" : "Stop")) {
+            paused = !paused;
+        }
+
+        if (!paused) {
+            signalBuffer.push(t, current);
+        }          
+        */
         ImGui::Text("Current value: %.3f", current);
 
         ImGui::End();
