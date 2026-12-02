@@ -58,6 +58,8 @@ target_link_libraries(implot PUBLIC imgui)
 set(SOURCE
     src/main.cpp
     src/signal_buffer.cpp
+    src/app_window.cpp
+
 )
 add_executable(pulsicon ${SOURCE})
 
