@@ -34,6 +34,7 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(glfw imgui implot asio)
 
 find_package(OpenGL REQUIRED)
+find_package(Threads REQUIRED)
 
 add_library(imgui STATIC
     ${imgui_SOURCE_DIR}/imgui.cpp
@@ -78,4 +79,4 @@ set(SOURCE
 )
 add_executable(pulsicon ${SOURCE})
 
-target_link_libraries(pulsicon PRIVATE implot asio)
+target_link_libraries(pulsicon PRIVATE implot asio Threads::Threads)
