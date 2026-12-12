@@ -1,5 +1,10 @@
 #include <cmath>
 
+#include <asio.hpp>
+#include <atomic>
+#include <mutex>
+#include <string>
+#include <thread>
 #include "imgui.h"
 #include "implot.h"
 #include "app_window.h"
@@ -9,7 +14,7 @@ int main()
 {
     AppWindow window(640, 480, "My GUI");
     SignalBuffer signalBuffer(1000);
-    
+    asio::io_context io;
     bool paused = false;
 
     while (!window.should_close())

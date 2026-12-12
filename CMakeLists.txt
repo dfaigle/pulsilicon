@@ -24,7 +24,14 @@ FetchContent_Declare(
     GIT_SHALLOW    TRUE
 )
 
-FetchContent_MakeAvailable(glfw imgui implot)
+FetchContent_Declare(
+    asio
+    GIT_REPOSITORY https://github.com/chriskohlhoff/asio.git
+    GIT_TAG        asio-1-39-0
+    GIT_SHALLOW    TRUE
+)
+
+FetchContent_MakeAvailable(glfw imgui implot asio)
 
 find_package(OpenGL REQUIRED)
 
@@ -55,6 +62,14 @@ target_include_directories(implot PUBLIC
 target_link_libraries(imgui PUBLIC glfw OpenGL::GL)
 target_link_libraries(implot PUBLIC imgui)
 
+add_library(asio INTERFACE)
+target_include_directories(asio INTERFACE ${asio_SOURCE_DIR}/include)
+target_compile_definitions(asio INTERFACE ASIO_STANDALONE)
+if(WIN32)
+    target_compile_definitions(asio INTERFACE _WIN32_WINNT=0x0A00)
+    target_link_libraries(asio INTERFACE ws2_32)
+endif()
+
 set(SOURCE
     src/main.cpp
     src/signal_buffer.cpp
@@ -63,4 +78,4 @@ set(SOURCE
 )
 add_executable(pulsicon ${SOURCE})
 
-target_link_libraries(pulsicon PRIVATE implot)
+target_link_libraries(pulsicon PRIVATE implot asio)
